@@ -163,6 +163,15 @@ Diploma/
 * **GitHub Repository:** [https://github.com/Diasb4/Diploma](https://github.com/Diasb4/Diploma)
 * **Verified Milestone Tag:** [`prob-period-1`](https://github.com/Diasb4/Diploma/tree/prob-period-1)
 
+### Iteration 2 documents (2026-12-16 to 2027-01-26)
+
+* [Project Charter](docs/CHARTER.md)
+* [Agreed MVP](docs/MVP.md)
+* [Prior-Work Snapshot](docs/PRIOR_WORK.md)
+* [Repository and board workflow](docs/WORKFLOW.md)
+* [Backlog](docs/BACKLOG.md)
+* [Individual responsibilities](docs/RESPONSIBILITIES.md)
+
 ---
 
 ## 💻 Local Setup & Testing Instructions
@@ -221,3 +230,4 @@ Output generated: `SE-2407_SE-2420_SE-2411_Tursynbai_ProbPeriod1.pdf`
   * **Ardak's PRs** ➔ Reviewed & Approved by **Dias**
 * All commits follow the format: `MAS-<id>: <Imperative summary of work>`.
 * Merged PRs are linked directly to the corresponding YouTrack issue before closing.
+* The full rules for Iteration 2 (protected `main`, board limits, review pairing, audit commands) are in [docs/WORKFLOW.md](docs/WORKFLOW.md).

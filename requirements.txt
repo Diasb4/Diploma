@@ -8,12 +8,19 @@ pulp>=2.8.0
 pydantic>=2.7.0
 pandas>=2.2.0
 
+# REST API and PostgreSQL
+fastapi>=0.121.0
+uvicorn>=0.30.0
+psycopg[binary]>=3.2.0
+tzdata>=2024.1
+
 # Natural Language Processing & Embeddings
 sentence-transformers>=3.0.0
 torch>=2.2.0
 
 # Testing and Automation
 pytest>=8.0.0
+httpx>=0.27.0
 
 # Document & PDF Generation
 reportlab>=4.1.0

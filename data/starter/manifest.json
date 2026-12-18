@@ -1,0 +1,75 @@
+{
+  "retrieved_date": "2026-12-12",
+  "serialization": "UTF-8 JSON Lines",
+  "samples": [
+    {
+      "file": "flores101_devtest_en_ru_kk.jsonl",
+      "records": 120,
+      "bytes": 99983,
+      "sha256": "f1660d06cae6d59919cee944616421dc9021bdacb4aaf3892267068d16672d87",
+      "source": "https://dl.fbaipublicfiles.com/flores101/dataset/flores101_dataset.tar.gz",
+      "dataset_page": "https://github.com/facebookresearch/flores/blob/main/previous_releases/flores101/README.md",
+      "attribution": "Goyal et al. (2022), The Flores-101 Evaluation Benchmark for Low-Resource and Multilingual Machine Translation, doi:10.1162/tacl_a_00474",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "upstream_archive_sha256": "49fa80207b09fcc0eca8253ed13303b3a0ae0f16081af862601c73ac76f2cba6",
+      "upstream_archive_bytes": 13083441,
+      "upstream_split_rows_per_language": 1012,
+      "selection": "Take zero-based line floor(i * 1012 / 120) for i=0..119 in each devtest language file and join by line number. Preserve sentence text. Write UTF-8 JSON Lines.",
+      "fields": [
+        "split",
+        "line_1based",
+        "eng",
+        "rus",
+        "kaz",
+        "url",
+        "domain",
+        "topic"
+      ],
+      "unique_texts_by_language": {
+        "eng": 120,
+        "rus": 120,
+        "kaz": 120
+      },
+      "scope": "Aligned translations for a cross-language retrieval smoke test. They are not thesis proposals or advisor-fit labels."
+    },
+    {
+      "file": "openalex_aitu_article_metadata.jsonl",
+      "records": 50,
+      "bytes": 21601,
+      "sha256": "8867583dacf4b203a8934757b941447bd6e1b79e94e6750272aa4abb40ac5475",
+      "source": "https://api.openalex.org/works?filter=institutions.id%3AI4405257690%2Cfrom_publication_date%3A2022-01-01%2Cto_publication_date%3A2025-12-31%2Ctype%3Aarticle&sort=publication_date%3Adesc&per_page=50&select=id%2Cdoi%2Ctitle%2Clanguage%2Cpublication_date%2Cprimary_topic%2Ctype%2Cauthorships",
+      "institution_record": "https://api.openalex.org/institutions/https://ror.org/05jnvbc31",
+      "institution_name": "Astana IT University",
+      "institution_openalex_id": "https://openalex.org/I4405257690",
+      "license": "CC0 1.0 for OpenAlex API metadata",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "matched_by_api": 944,
+      "fields": [
+        "openalex_id",
+        "doi",
+        "title",
+        "publication_date",
+        "language",
+        "primary_topic",
+        "primary_topic_id",
+        "institution_ror"
+      ],
+      "date_range_observed": [
+        "2025-12-01",
+        "2025-12-31"
+      ],
+      "language_counts": {
+        "en": 38,
+        "ru": 7,
+        "kk": 5
+      },
+      "missing_counts": {
+        "doi": 2,
+        "language": 0,
+        "primary_topic": 0
+      },
+      "scope": "First 50 matches in reverse publication-date order. Public work metadata for an ingestion trial. No author names, abstracts, faculty availability, student records or suitability labels are stored."
+    }
+  ]
+}

@@ -80,6 +80,8 @@ yarn-error.log*
 out/
 .nuxt/
 coverage/
+*.tsbuildinfo
+frontend/next-env.d.ts
 
 # Temporary and Document Auto-Save Files
 ~$*.docx

@@ -1,0 +1,82 @@
+{
+  "dataset": "flores101_devtest_en_ru_kk.jsonl",
+  "sha256": "f1660d06cae6d59919cee944616421dc9021bdacb4aaf3892267068d16672d87",
+  "hardware": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "device": "cpu",
+  "neural_load_seconds": 7.835,
+  "interpretation": "Translation retrieval diagnostic; it does not measure academic supervisor relevance.",
+  "models": [
+    {
+      "model_version": "tfidf-unigram-bigram-sklearn-1.9.1",
+      "max_tokens": null,
+      "directions": [
+        {
+          "direction": "eng->rus",
+          "queries": 120,
+          "recall_at_1": 0.2,
+          "recall_at_5": 0.225,
+          "mrr": 0.2111111111111111,
+          "positive_aligned": 27,
+          "all_zero_rows": 84,
+          "elapsed_seconds": 0.027
+        },
+        {
+          "direction": "eng->kaz",
+          "queries": 120,
+          "recall_at_1": 0.21666666666666667,
+          "recall_at_5": 0.24166666666666667,
+          "mrr": 0.22777777777777777,
+          "positive_aligned": 29,
+          "all_zero_rows": 82,
+          "elapsed_seconds": 0.014
+        },
+        {
+          "direction": "rus->kaz",
+          "queries": 120,
+          "recall_at_1": 0.35833333333333334,
+          "recall_at_5": 0.375,
+          "mrr": 0.3645833333333333,
+          "positive_aligned": 45,
+          "all_zero_rows": 69,
+          "elapsed_seconds": 0.012
+        }
+      ]
+    },
+    {
+      "model_version": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181:sentence-transformers-6.1.0",
+      "max_tokens": 8192,
+      "directions": [
+        {
+          "direction": "eng->rus",
+          "queries": 120,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "positive_aligned": 120,
+          "all_zero_rows": 0,
+          "elapsed_seconds": 23.116
+        },
+        {
+          "direction": "eng->kaz",
+          "queries": 120,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "positive_aligned": 120,
+          "all_zero_rows": 0,
+          "elapsed_seconds": 13.072
+        },
+        {
+          "direction": "rus->kaz",
+          "queries": 120,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "positive_aligned": 120,
+          "all_zero_rows": 0,
+          "elapsed_seconds": 0.005
+        }
+      ]
+    }
+  ]
+}

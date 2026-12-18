@@ -1,3 +1,4 @@
+from collections import deque
 from typing import List, Dict, Tuple, Set
 from src.matching.base import BaseAllocator
 from src.models.entities import (
@@ -6,6 +7,31 @@ from src.models.entities import (
     PairwiseScore,
     AllocationPair,
 )
+
+
+def deferred_acceptance(student_preferences, supervisor_rankings, quotas):
+    """Match explicit, strict student lists against supervisor rankings."""
+    ranks = {
+        supervisor: {student: rank for rank, student in enumerate(students)}
+        for supervisor, students in supervisor_rankings.items()
+    }
+    assignments = {supervisor: [] for supervisor in quotas}
+    next_proposal = dict.fromkeys(student_preferences, 0)
+    free_students = deque(student_preferences)
+    while free_students:
+        student = free_students.popleft()
+        position = next_proposal[student]
+        preferences = student_preferences[student]
+        if position >= len(preferences):
+            continue
+        supervisor = preferences[position]
+        next_proposal[student] += 1
+        pool = assignments[supervisor] + [student]
+        pool.sort(key=ranks[supervisor].__getitem__)
+        capacity = quotas[supervisor]
+        assignments[supervisor] = pool[:capacity]
+        free_students.extend(pool[capacity:])
+    return assignments
 
 
 class GaleShapleyAllocator(BaseAllocator):
@@ -56,35 +82,7 @@ class GaleShapleyAllocator(BaseAllocator):
                 for rank, st_id in enumerate(supervisor_preferences[sup.id])
             }
 
-        tentative_assignments: Dict[str, List[str]] = {sup.id: [] for sup in supervisors}
-        next_proposal_idx: Dict[str, int] = {s.id: 0 for s in students}
-        free_students: List[str] = [s.id for s in students]
-
-        while free_students:
-            s_id = free_students.pop(0)
-            prefs = student_preferences[s_id]
-            idx = next_proposal_idx[s_id]
-
-            if idx >= len(prefs):
-                continue
-
-            target_sup_id = prefs[idx]
-            next_proposal_idx[s_id] += 1
-
-            current_pool = tentative_assignments[target_sup_id] + [s_id]
-            sup_rank_map = supervisor_rank_lookup[target_sup_id]
-
-            current_pool.sort(key=lambda st: sup_rank_map.get(st, 999999))
-
-            capacity = quotas[target_sup_id]
-            accepted = current_pool[:capacity]
-            rejected = current_pool[capacity:]
-
-            tentative_assignments[target_sup_id] = accepted
-
-            for rej_id in rejected:
-                if next_proposal_idx[rej_id] < len(student_preferences[rej_id]):
-                    free_students.append(rej_id)
+        tentative_assignments = deferred_acceptance(student_preferences, supervisor_preferences, quotas)
 
         pairs: List[AllocationPair] = []
         assigned_student_ids: Set[str] = set()

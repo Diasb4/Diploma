@@ -75,18 +75,19 @@ Every academic year, thesis allocation runs into recurring systemic bottlenecks:
 ### Current Development Status (Pre-Defense 1 Milestone: October 22, 2026)
 All 11 mandatory components for Pre-Defense 1 have been completed, verified, and tagged under [`prob-period-1`](https://github.com/Diasb4/Diploma/tree/prob-period-1):
 
-- [x] **Project Proposal & Scope:** Defined problem statement, users, and boundaries ([`docs/01-proposal.md`](docs/01-proposal.md) / [`docs/project-proposal.md`](docs/project-proposal.md))
-- [x] **Evidence of Relevance:** Conducted student survey ($N=12$, mean rating 4.1/5 for system), interview guide ([`docs/02-relevance-interviews.md`](docs/02-relevance-interviews.md) / [`docs/relevance-interviews.md`](docs/relevance-interviews.md))
-- [x] **Systematic Literature Review:** Analyzed 14 sources (10 scientific from 2021–2026) covering SBERT and Gale-Shapley ([`docs/03-literature-review.md`](docs/03-literature-review.md) / [`docs/literature-review.md`](docs/literature-review.md))
-- [x] **Existing Systems Comparison:** Evaluated Google Sheets, Moodle, ProjectAlloc, and MentorCliq across 8 criteria ([`docs/04-existing-systems.md`](docs/04-existing-systems.md) / [`docs/existing-systems.md`](docs/existing-systems.md))
-- [x] **Technology Selection & Trade-Offs:** Documented ADRs for NLP models, solvers, and storage ([`docs/05-technology-selection.md`](docs/05-technology-selection.md) / [`docs/technology-comparison.md`](docs/technology-comparison.md))
-- [x] **Requirements Specification:** 17 Functional (MoSCoW) and 8 Non-Functional requirements with formal Acceptance Criteria ([`docs/06-requirements-spec.md`](docs/06-requirements-spec.md) / [`docs/requirements.md`](docs/requirements.md))
+- [x] **Project Proposal & Scope:** Defined problem statement, users, and boundaries ([`docs/01-proposal.md`](docs/01-proposal.md))
+- [x] **Evidence of Relevance:** Conducted student survey ($N=12$, mean rating 4.1/5 for system), interview guide ([`docs/02-relevance-interviews.md`](docs/02-relevance-interviews.md))
+- [x] **Systematic Literature Review:** Expanded Dec 2026 review covering 26 peer-reviewed articles on SBERT, BGE-M3, MCDM, and Gale-Shapley ([`docs/03-literature-review.md`](docs/03-literature-review.md))
+- [x] **Existing Systems Comparison:** Evaluated Google Sheets, Moodle, ProjectAlloc, and MentorCliq across 8 criteria ([`docs/04-existing-systems.md`](docs/04-existing-systems.md))
+- [x] **Technology Selection & Trade-Offs:** Documented ADRs for NLP models, solvers, and storage ([`docs/05-technology-selection.md`](docs/05-technology-selection.md))
+- [x] **Requirements Specification:** 17 Functional (MoSCoW) and 8 Non-Functional requirements with formal Acceptance Criteria ([`docs/06-requirements-spec.md`](docs/06-requirements-spec.md))
 - [x] **Architecture Diagrams:** System Context (Level 1), Component Diagram (Level 2), and Use Case Diagram ([`diagrams/`](diagrams/))
-- [x] **UX Wireframes & Prototype:** Screen mockups (SVG/PNG), API contracts, interactive Figma link ([`prototype/`](prototype/) / [`prototypes/`](prototypes/))
-- [x] **Verification & Evaluation Plan:** Testing levels, metrics ($S_1$, $S_3$, Gini, $N_{BP}$), and synthetic benchmark ([`docs/07-verification-plan.md`](docs/07-verification-plan.md) / [`docs/evaluation-plan.md`](docs/evaluation-plan.md))
-- [x] **Project Management & Risks:** Execution plan, peer review pairing, milestone schedule ([`PRE_DEFENSE_PLAN.md`](PRE_DEFENSE_PLAN.md) / [`docs/youtrack-management.md`](docs/youtrack-management.md))
-- [x] **Supervisor Feedback Log:** 3 formal consultation sessions with Тулебаев Е.Б. documented ([`docs/supervisor-feedback.md`](docs/supervisor-feedback.md))
-- [x] **Consolidated Report PDF:** Single 18-page PDF report matching `prob-period-1` ([`SE-2407_SE-2420_SE-2411_Tursynbai_ProbPeriod1.pdf`](SE-2407_SE-2420_SE-2411_Tursynbai_ProbPeriod1.pdf))
+- [x] **UX Wireframes & Prototype:** Screen mockups (SVG/PNG), API contracts, interactive Figma link ([`prototypes/`](prototypes/))
+- [x] **Verification & Evaluation Plan:** Testing levels, metrics ($S_1$, $S_3$, Gini, $N_{BP}$), and synthetic benchmark ([`docs/07-verification-plan.md`](docs/07-verification-plan.md))
+- [x] **Working Prototype Verification:** End-to-end PostgreSQL, BGE-M3, and Playwright verification log ([`docs/prototype-verification.md`](docs/prototype-verification.md))
+- [x] **Project Management & Risks:** Execution plan, peer review pairing, milestone schedule ([`docs/management/PRE_DEFENSE_PLAN.md`](docs/management/PRE_DEFENSE_PLAN.md), [`docs/management/youtrack-management.md`](docs/management/youtrack-management.md))
+- [x] **Supervisor Feedback Log:** Consultation records with Тулебаев Е.Б. ([`docs/management/supervisor-feedback.md`](docs/management/supervisor-feedback.md))
+- [x] **Reports & Presentations:** Compiled DOCX report, PPTX decks, and research archive ([`deliverables/`](deliverables/))
 
 ---
 
@@ -107,51 +108,58 @@ All 11 mandatory components for Pre-Defense 1 have been completed, verified, and
 
 ```text
 Diploma/
-├── README.md                                    # Main project documentation and quickstart
-├── PRE_DEFENSE_PLAN.md                          # Master pre-defense execution plan & risk matrix
-├── requirements.txt                             # Python dependencies for ML core and reporting
-├── SE-2407_SE-2420_SE-2411_Tursynbai_ProbPeriod1.pdf # Consolidated Pre-Defense 1 PDF report
-├── build_consolidated_report.py                 # Automated two-pass PDF generator
-├── docs/                                        # Project documentation (all 11 mandatory sections)
-│   ├── project-proposal.md                      # (01-proposal.md) Project Proposal & Scope
-│   ├── relevance-interviews.md                  # (02-relevance-interviews.md) User Research & Survey
-│   ├── literature-review.md                     # (03-literature-review.md) Literature Review Matrix
-│   ├── existing-systems.md                      # (04-existing-systems.md) Benchmark of 4 Existing Systems
-│   ├── technology-comparison.md                 # (05-technology-selection.md) Architecture Decision Records
-│   ├── requirements.md                          # (06-requirements-spec.md) 17 FRs, 8 NFRs, Acceptance Criteria
-│   ├── evaluation-plan.md                       # (07-verification-plan.md) Testing & Metrics Plan
-│   ├── supervisor-feedback.md                   # Formal review records with Тулебаев Е.Б.
-│   └── youtrack-management.md                   # YouTrack board structure, tasks, and traceability
-├── diagrams/                                    # Architectural diagrams (PlantUML & rendered graphics)
-│   ├── README.md                                # Architecture description and traceability
-│   ├── src/                                     # PlantUML editable source files (.puml)
-│   │   ├── system-context.puml                  # C4 Level 1 System Context Diagram
-│   │   ├── component-diagram.puml               # C4 Level 2 Component Architecture Diagram
-│   │   └── use-case.puml                        # Actor Use Case Diagram
-│   ├── rendered/                                # High-resolution PNG and SVG diagram exports
-│   └── exports/                                 # Role-specific use case exports (Student, Supervisor, Coordinator)
-├── prototype/                                   # UX Prototypes, wireframes, and API contracts
-│   ├── README.md                                # Screen specifications and interactive Figma link
-│   ├── api-contracts.md                         # Sample REST API request/response JSON schemas
-│   └── wireframes/                              # High-resolution wireframe mockups (SVG and PNG)
-│       ├── 01-student-proposal.png              # Screen 1: Student Proposal Editor & Live Recommendations
-│       ├── 02-student-preferences.png           # Screen 2: Student Preference List Reordering
-│       └── 03-coordinator-allocation.png        # Screen 3: Coordinator Allocation & Review Panel
-├── src/                                         # Production ML & Optimization Source Code
-│   ├── models/                                  # Domain Pydantic models (Student, Supervisor, Quota, Allocation)
+├── README.md                                    # Project overview and quickstart
+├── requirements.txt                             # Python dependencies
+├── compose.yaml                                 # Docker Compose for PostgreSQL 16
+├── src/                                         # Application & ML core source code
+│   ├── backend/                                 # FastAPI API, PostgreSQL, auth, BGE-M3 pipeline
+│   ├── models/                                  # Domain Pydantic models
 │   ├── nlp/                                     # Semantic vectorization engine (SBERT / TF-IDF)
-│   ├── scoring/                                 # Multi-criteria evaluation (MCDM / TOPSIS / Soft Taxonomy)
+│   ├── scoring/                                 # Multi-criteria evaluation (MCDM / TOPSIS)
 │   ├── matching/                                # Allocation solvers (Gale-Shapley, MILP, Greedy)
-│   ├── evaluation/                              # Scientific metrics (Satisfaction, Gini, Blocking pairs)
+│   ├── evaluation/                              # Metrics (Satisfaction, Gini, Blocking pairs)
 │   ├── generator/                               # Synthetic university dataset generator
 │   └── engine.py                                # High-level MatchingEngine facade
-├── tests/                                       # Automated pytest verification test suite
-│   ├── test_nlp.py                              # Text cleaning and cosine similarity unit tests
-│   ├── test_scoring.py                          # Multi-criteria scoring and TOPSIS property tests
-│   └── test_matching.py                         # Invariant checks, stability, and quota enforcement
-└── experiments/                                 # Empirical benchmarking scripts
-    ├── allocation_comparison.py                 # Multi-scenario solver simulation (200 students, 25 supervisors)
-    └── requirements.txt                         # Solver benchmark dependencies
+├── frontend/                                    # Next.js 15 + TypeScript + Tailwind UI
+├── tests/                                       # Unit, integration & Playwright browser tests
+│   ├── test_nlp.py
+│   ├── test_scoring.py
+│   ├── test_matching.py
+│   ├── test_backend_pipeline.py
+│   ├── test_backend_integration.py
+│   └── test_browser_demo.py
+├── experiments/                                 # Empirical benchmarking & retrieval scripts
+│   ├── allocation_comparison.py
+│   ├── starter_retrieval.py
+│   ├── topic_retrieval.py
+│   ├── requirements.txt
+│   └── results/                                 # Saved benchmark JSON outputs
+├── scripts/                                     # Operational & report-build scripts
+│   ├── start_demo.ps1
+│   ├── verify_demo.ps1
+│   └── build_consolidated_report.py
+├── data/                                        # Datasets (model cache gitignored)
+│   └── starter/                                 # FLORES-101 EN/RU/KK subset
+├── docs/                                        # Canonical project documentation (deduplicated)
+│   ├── 01-proposal.md
+│   ├── 02-relevance-interviews.md
+│   ├── 03-literature-review.md
+│   ├── 04-existing-systems.md
+│   ├── 05-technology-selection.md
+│   ├── 06-requirements-spec.md
+│   ├── 07-verification-plan.md
+│   ├── prototype-verification.md
+│   └── management/                              # Pre-defense plan, YouTrack & supervisor logs
+│       ├── PRE_DEFENSE_PLAN.md
+│       ├── youtrack-management.md
+│       └── supervisor-feedback.md
+├── diagrams/                                    # PlantUML sources & rendered SVG/PNG exports
+├── prototypes/                                  # Wireframes (SVG/PNG), API contracts & Figma link
+└── deliverables/                                # Compiled reports, presentations & archives
+    ├── MAS_Diploma_Report.docx
+    ├── MAS_Supervisor_Defense.pptx
+    ├── presentation_revised.pptx
+    └── MAS_Research_Materials.zip
 ```
 
 ---
@@ -176,9 +184,61 @@ Diploma/
 
 ## 💻 Local Setup & Testing Instructions
 
+### Working pre-defense prototype (Next.js + FastAPI + PostgreSQL)
+
+The browser client is available in `frontend/` and connects to the FastAPI service in `src/backend/`. The prototype supports all three participant roles, the allocation lifecycle and coordinator review, publication, CSV export and audit records. The selected local BGE-M3 model runs offline after a one-time download of about 2.3 GB. TF-IDF remains available for baseline testing.
+
+On Windows, start Docker Desktop and run the following from the repository root in an activated Python environment. Node.js 20+ and Python 3.11+ are required.
+
+```powershell
+pip install -r requirements.txt
+python -m src.backend.manage fetch-model
+powershell -ExecutionPolicy Bypass -File scripts/start_demo.ps1
+```
+
+Open the application at [http://127.0.0.1:3000](http://127.0.0.1:3000). Swagger API documentation is at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). The startup script installs frontend dependencies if necessary, builds Next.js, starts a dedicated local PostgreSQL database, creates synthetic data on its first run and generates a shared demo account password stored in the local ignored `.env.demo` file under `MAS_DEMO_PASSWORD`. Keep this file for later sessions with the same database. The setup is intended for local demonstration only.
+
+#### Pre-defense demo sequence
+
+| Account | Action |
+|---|---|
+| `demo-student-1` | Submit the prepared thesis proposal, inspect BGE-M3 recommendations, add supervisors and reorder preferences. Submit the list. |
+| `demo-supervisor-4` | Inspect or update the research profile and proposed capacity. |
+| `demo-coordinator` | Approve the pending capacity for the data-science supervisor, save the ranking policy (0.6 topic weight and 0.4 preference weight), freeze inputs and run allocation. |
+| `demo-coordinator` | Inspect the draft metrics, validate capacity, eligibility, uniqueness and stability, publish the allocation, export CSV and open the audit log. |
+| `demo-student-1` and `demo-supervisor-2` | Open published personal results. |
+
+The fixture contains six students and four supervisors, including competing preferences and one incomplete student submission. All accounts, topics and research profiles in it are synthetic. A coordinator can reopen an unpublished frozen cycle to change inputs and freeze a new snapshot. Previous snapshots and runs are retained for authorized replay and audit.
+
+Stop the demo servers while preserving the local database:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start_demo.ps1 -Stop
+```
+
+To run with the TF-IDF baseline, pass `-Model tfidf` to the startup script. For manual setup against an existing PostgreSQL database, set `MAS_DATABASE_URL`, run `python -m src.backend.manage init-db`, create accounts using `python -m src.backend.manage create-account`, and start Uvicorn (`src.backend.main:app`) and the Next.js client (`npm run dev` in `frontend/`). Set `MAS_EMBEDDING_MODEL=bge-m3` in the backend environment to use the locally cached neural model. The default backend configuration is TF-IDF. `MAS_MODEL_CACHE` optionally overrides the model cache directory.
+
+#### Reproduce the complete browser verification
+
+The test runner uses a separate disposable PostgreSQL container and a fresh synthetic fixture. It starts temporary local servers on ports 8000 and 3000, builds the frontend, drives Chromium through the role-specific workflow, verifies the CSV and role-specific results, saves screenshots, and stops its own services.
+
+```powershell
+pip install playwright
+python -m playwright install chromium
+cd frontend
+npm ci
+cd ..
+powershell -ExecutionPolicy Bypass -File scripts/verify_demo.ps1 -Model bge-m3
+```
+
+Stop the persistent demo before running the test runner, because the two setups use the same browser and API ports. The browser test also checks responsive page widths of 1440 and 360 pixels. The PostgreSQL integration test verifies transactional operations, access control, immutable snapshots, failed-run recovery and publication. See [Prototype verification](docs/prototype-verification.md) for measured evidence and the remaining evaluation scope.
+
+The frozen inputs retain the actual model revision, preprocessing version, candidate scores, strict rankings and accepted preference order. GPA is disabled pending approval of its data source and scale. Production deployment, language-specific academic relevance and full performance and accessibility verification remain separate diploma acceptance tasks.
+
 ### 1. Prerequisites
 * Python 3.11, 3.12, 3.13, or 3.14
-* Git
+  * Git
+  * Node.js 20+ and Docker Desktop for the full browser prototype
 
 ### 2. Environment Setup
 ```bash
@@ -203,7 +263,7 @@ Run the automated pytest test suite to verify matching invariants, text similari
 ```bash
 python -m pytest tests/ -v
 ```
-*Expected Result:* All 9 tests pass in <4 seconds.
+Unit tests run without a database. Database and browser integration tests require their explicit local test environments, as configured by `scripts/verify_demo.ps1`.
 
 ### 4. Running the Matching Simulation Benchmark
 Execute the multi-scenario allocation benchmark comparing Gale-Shapley against MILP and Greedy baselines:
@@ -214,7 +274,7 @@ python experiments/allocation_comparison.py
 ### 5. Re-generating the Consolidated Pre-Defense PDF Report
 To rebuild the official 18-page PDF report matching `prob-period-1`:
 ```bash
-python build_consolidated_report.py
+python scripts/build_consolidated_report.py
 ```
 Output generated: `SE-2407_SE-2420_SE-2411_Tursynbai_ProbPeriod1.pdf`
 

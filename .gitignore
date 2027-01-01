@@ -66,6 +66,7 @@ htmlcov/
 models/checkpoints/
 data/raw/
 data/cache/
+data/aitu_topics*
 wandb/
 .cache/
 huggingface/

@@ -261,4 +261,26 @@ Acceptance criteria:
 
 ## 3. Board mapping
 
-Ticket B-02 adds a table with the columns Backlog ID and Board key here when the tickets exist on the board.
+| Backlog ID | Board key |
+|---|---|
+| B-01 | MAS-18 |
+| B-02 | MAS-19 |
+| B-03 | MAS-20 |
+| B-04 | MAS-21 |
+| B-05 | MAS-22 |
+| B-06 | MAS-23 |
+| B-07 | MAS-24 |
+| B-08 | MAS-25 |
+| B-09 | MAS-26 |
+| B-10 | MAS-27 |
+| B-11 | MAS-28 |
+| B-12 | MAS-29 |
+| B-13 | MAS-30 |
+| B-14 | MAS-31 |
+| B-15 | MAS-32 |
+| B-16 | MAS-33 |
+| B-17 | MAS-34 |
+| B-18 | MAS-35 |
+| B-19 | MAS-36 |
+| B-20 | MAS-37 |
+| B-21 | MAS-38 |

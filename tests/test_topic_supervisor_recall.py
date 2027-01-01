@@ -89,3 +89,35 @@ def test_report_contains_no_rows_of_the_dataset(data, tmp_path):
     text = output.read_text(encoding="utf-8")
     assert json.loads(text)["split"] == "val"
     assert not any(value in text for row in TOPICS for value in (row[0], row[2], row[3]))
+
+
+def topic(number, split, supervisor, title, shared=""):
+    return {"topic_id": f"TOP-{number}", "split": split, "supervisor_id": supervisor,
+            "same_topic_supervisor_id": shared, "title_en": title, "title_kk": title, "title_ru": title}
+
+
+def supervisor(identifier, profile):
+    return {"supervisor_id": identifier, "profile_en": profile, "profile_kk": profile, "profile_ru": profile}
+
+
+def test_dev_topic_is_removed_from_its_own_supervisor():
+    topics = [topic(1, "train", "SUP-1", "Chess engine"), topic(2, "train", "SUP-1", "Weather maps"),
+              topic(3, "val", "SUP-1", "Weather forecast")]
+    supervisors = [supervisor("SUP-1", "Chess engine. Weather maps"), supervisor("SUP-2", "Crop disease")]
+    rows = recall.evaluate(recall.TfidfModel(), topics, supervisors, "dev")
+    # Only topic 3 shares a word with the remaining profile. The others score zero, so they rank last.
+    assert rows[0]["ranks"].tolist() == [2, 2, 1]
+
+
+def test_dev_skips_topics_that_cannot_be_ranked_fairly():
+    topics = [topic(1, "train", "SUP-1", "Chess engine"), topic(2, "train", "SUP-1", "Weather maps"),
+              topic(3, "train", "SUP-2", "Only topic"), topic(4, "train", "SUP-1", "Shared topic", "SUP-2"),
+              topic(5, "test", "SUP-1", "Held out"), {**topic(6, "val", "SUP-1", "No Kazakh title"), "title_kk": ""}]
+    assert [row["topic_id"] for row in recall.dev_topics(topics)] == ["TOP-1", "TOP-2"]
+
+
+def test_comparison_gives_the_mean_difference_and_interval():
+    better, worse = np.array([1.0, 1.0, 1.0, 0.0] * 25), np.zeros(100)
+    mean, low, high = recall.compare(better, worse)
+    assert mean == 0.75 and 0.6 < low < 0.75 < high < 0.9
+    assert recall.compare(better, better) == [0.0, 0.0, 0.0]

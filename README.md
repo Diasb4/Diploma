@@ -215,6 +215,8 @@ Rank the recorded supervisor of each topic with TF-IDF, BGE-M3 and MiniLM:
 ```bash
 python -m experiments.topic_supervisor_recall
 ```
+Add `--split dev` for a steadier comparison on about 230 topics with confidence intervals. It takes several minutes on a CPU.
+
 The dataset is not in the repository because its topic titles are real. Ask the team for the archive and unpack it into `data/`. The first run downloads the two neural models. A model that cannot be loaded is reported as unavailable, and the exit code is then 1.
 
 ### 5. Re-generating the Consolidated Pre-Defense PDF Report

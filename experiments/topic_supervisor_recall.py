@@ -7,9 +7,13 @@ data/aitu_topics_2026_27/. Git ignores that folder.
 
 Run from the repository root:
     python -m experiments.topic_supervisor_recall
+    python -m experiments.topic_supervisor_recall --split dev
     python -m experiments.topic_supervisor_recall --split test --output report.json
 
-Use the val split for setup choices and the test split once, for the final result.
+Use val or dev for setup choices and the test split once, for the final result.
+Dev has more topics: it takes train and val together and removes each train topic
+from the profile of its own supervisor. It also compares the models with each other.
+BGE-M3 needs several minutes for it on a CPU.
 
 The recorded supervisor comes from the tentative topic list of 2026-27, not from
 completed assignments of a previous year. Recall shows agreement with that list.
@@ -22,6 +26,7 @@ import os
 import platform
 import sys
 import time
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -97,10 +102,22 @@ def metrics(found):
     return {**{f"recall_at_{k}": float(np.mean(found <= k)) for k in (1, 3, 5)}, "mrr": float(np.mean(1 / found))}
 
 
+def train_topics(topics, own):
+    """Train topics of the same supervisor without the topic itself."""
+    return [row for row in topics if row["split"] == "train" and row["supervisor_id"] == own["supervisor_id"]
+            and row["topic_id"] != own["topic_id"]]
+
+
+def dev_topics(topics):
+    """Train and val topics with three titles, one listed supervisor and a profile that is not empty without them."""
+    return [row for row in topics if row["split"] != "test" and not row["same_topic_supervisor_id"]
+            and all(row[f"title_{language}"] for language in LANGUAGES) and train_topics(topics, row)]
+
+
 def evaluate(model, topics, supervisors, split):
     """Rank all supervisors for each topic, for every pair of topic and profile language."""
     position = {row["supervisor_id"]: index for index, row in enumerate(supervisors)}
-    selected = [row for row in topics if row["split"] == split]
+    selected = dev_topics(topics) if split == "dev" else [row for row in topics if row["split"] == split]
     listed = [row for row in selected if row["supervisor_id"] in position]
     results = []
     for source in LANGUAGES:
@@ -110,17 +127,51 @@ def evaluate(model, topics, supervisors, split):
                       "without_title": len(listed) - len(queries),
                       "without_listed_supervisor": len(selected) - len(listed)}
             if queries:
-                scores = model.similarity([row[f"title_{source}"] for row in queries],
-                                          [row[f"profile_{target}"] for row in supervisors])
-                result.update(metrics(ranks(scores, [position[row["supervisor_id"]] for row in queries])))
+                profiles = [row[f"profile_{target}"] for row in supervisors]
+                if split == "dev":
+                    profiles += [". ".join(other[f"title_{target}"] for other in train_topics(topics, row)
+                                           if other[f"title_{target}"]) for row in queries]
+                scores = model.similarity([row[f"title_{source}"] for row in queries], profiles)
+                targets, rows = [position[row["supervisor_id"]] for row in queries], np.arange(len(queries))
+                if split == "dev":
+                    scores[rows, targets] = scores[rows, len(supervisors) + rows]
+                found = ranks(scores[:, :len(supervisors)], targets)
+                result.update(metrics(found), ranks=found)
             results.append(result)
     return results
+
+
+def hits(found, same_language, k):
+    """For each topic, the share of language pairs with its supervisor in the top k."""
+    return np.mean([values <= k for (source, target), values in found.items()
+                    if (source == target) == same_language], axis=0)
+
+
+def compare(first, second):
+    """Mean difference over topics with a 95% bootstrap interval."""
+    difference = first - second
+    sample = np.random.default_rng(0).integers(0, len(difference), (4000, len(difference)))
+    return [float(difference.mean()), *np.percentile(difference[sample].mean(axis=1), [2.5, 97.5]).tolist()]
+
+
+def summarize(found):
+    """Average the language pairs for each model and compare every two models."""
+    summary = []
+    for same_language in (True, False):
+        for k in (1, 5):
+            values = {model: hits(by_pair, same_language, k) for model, by_pair in found.items()}
+            summary.append({
+                "metric": f"Recall@{k}, {'same language' if same_language else 'different languages'}",
+                "models": {model: float(value.mean()) for model, value in values.items()},
+                "differences": [{"models": [a, b], "mean_low_high": compare(values[a], values[b])}
+                                for a, b in combinations(values, 2)]})
+    return summary
 
 
 def main(arguments=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", type=Path, default=DATA, help="folder with the unpacked dataset")
-    parser.add_argument("--split", choices=("val", "test"), default="val")
+    parser.add_argument("--split", choices=("val", "dev", "test"), default="val")
     parser.add_argument("--model", action="append", metavar="NAME[@REVISION]",
                         help="tfidf or a sentence-transformers model; repeat for several (default: all three)")
     parser.add_argument("--output", type=Path, help="write the report as JSON")
@@ -134,6 +185,7 @@ def main(arguments=None):
               "hardware": f"{platform.platform()}, {os.cpu_count()} CPU", "models": []}
     print(f"{source['dataset']}, {options.split} split, {len(supervisors)} supervisors, "
           f"Recall@5 by chance {report['chance_recall_at_5']:.3f}")
+    found = {}
     for spec in options.model or MODELS:
         start = time.perf_counter()
         try:
@@ -144,6 +196,7 @@ def main(arguments=None):
             continue
         loaded = time.perf_counter()
         directions = evaluate(model, topics, supervisors, options.split)
+        found[spec] = {tuple(row["direction"].split("->")): row.pop("ranks") for row in directions if "ranks" in row}
         report["models"].append({"model": spec, **model.details, "load_seconds": round(loaded - start, 2),
                                  "processing_seconds": round(time.perf_counter() - loaded, 2),
                                  "directions": directions})
@@ -152,6 +205,14 @@ def main(arguments=None):
             values = [row.get(key) for key in ("recall_at_1", "recall_at_3", "recall_at_5", "mrr")]
             print(f"{row['direction']:<14}{row['queries']:>9}" +
                   "".join("    N/A" if value is None else f"{value:>7.3f}" for value in values))
+    if options.split == "dev" and found:
+        report["summary"] = summarize(found)
+        for row in report["summary"]:
+            print(f"\n{row['metric']}")
+            for model, value in row["models"].items():
+                print(f"  {value:.3f}  {model}")
+            for item in row["differences"]:
+                print("  {:+.3f} [{:+.3f}, {:+.3f}]  ".format(*item["mean_low_high"]) + " minus ".join(item["models"]))
     if options.output:
         options.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return 1 if any("unavailable" in item for item in report["models"]) else 0

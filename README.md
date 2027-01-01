@@ -203,7 +203,7 @@ Run the automated pytest test suite to verify matching invariants, text similari
 ```bash
 python -m pytest tests/ -v
 ```
-*Expected Result:* All 15 tests pass.
+*Expected Result:* All 9 tests pass in <4 seconds.
 
 ### 4. Running the Matching Simulation Benchmark
 Execute the multi-scenario allocation benchmark comparing Gale-Shapley against MILP and Greedy baselines:
@@ -211,14 +211,13 @@ Execute the multi-scenario allocation benchmark comparing Gale-Shapley against M
 python experiments/allocation_comparison.py
 ```
 
-### 5. Comparing Text Models on Diploma Topics
 Rank the recorded supervisor of each topic with TF-IDF, BGE-M3 and MiniLM:
 ```bash
 python -m experiments.topic_supervisor_recall
 ```
 The dataset is not in the repository because its topic titles are real. Ask the team for the archive and unpack it into `data/`. The first run downloads the two neural models. A model that cannot be loaded is reported as unavailable, and the exit code is then 1.
 
-### 6. Re-generating the Consolidated Pre-Defense PDF Report
+### 5. Re-generating the Consolidated Pre-Defense PDF Report
 To rebuild the official 18-page PDF report matching `prob-period-1`:
 ```bash
 python build_consolidated_report.py
